@@ -18,6 +18,13 @@
     <revision>0.0.1</revision>
     <sha1></sha1>
   </properties>
+  <dependencies>
+    <dependency>
+      <groupId>com.teragrep</groupId>
+      <artifactId>stb_01</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
   <build>
     <directory>${project.basedir}/target</directory>
     <finalName>ssl_01</finalName>

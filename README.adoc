@@ -7,7 +7,7 @@
 
 // Add a short description of your project. Tell what your project does and what it's used for.
 
-This is a template repository for Teragrep organization.
+Plugin interface of SSLContextProvider for Java provides a Java SPI
 
 == Features
 
@@ -29,7 +29,7 @@ See the official documentation on https://docs.teragrep.com[docs.teragrep.com].
 
 // Change the repository name in the issues link to match with your project's name
 
-You can involve yourself with our project by https://github.com/teragrep/repo-template/issues/new/choose[opening an issue] or submitting a pull request.
+You can involve yourself with our project by https://github.com/teragrep/ssl_01/issues/new/choose[opening an issue] or submitting a pull request.
 
 Contribution requirements:
 
