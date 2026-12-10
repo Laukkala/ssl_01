@@ -11,6 +11,7 @@
   <properties>
     <changelist>-SNAPSHOT</changelist>
     <java.version>11</java.version>
+    <junit.version>5.11.4</junit.version>
     <maven.compiler.source>11</maven.compiler.source>
     <maven.compiler.target>11</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -23,6 +24,12 @@
       <groupId>com.teragrep</groupId>
       <artifactId>stb_01</artifactId>
       <version>1.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
     </dependency>
   </dependencies>
   <build>
