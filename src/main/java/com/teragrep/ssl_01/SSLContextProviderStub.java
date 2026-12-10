@@ -2,7 +2,7 @@ package com.teragrep.ssl_01;
 
 import javax.net.ssl.SSLContext;
 
-public class StubSSLContextProvider implements SSLContextProvider {
+public class SSLContextProviderStub implements SSLContextProvider {
 
     @Override
     public SSLContext get() {

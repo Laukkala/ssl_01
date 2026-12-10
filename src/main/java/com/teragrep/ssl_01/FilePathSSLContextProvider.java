@@ -6,7 +6,7 @@ public class FilePathSSLContextProvider implements SSLContextProvider {
 
     @Override
     public SSLContext get() {
-        throw new RuntimeException("not yet implemented");
+        throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override
