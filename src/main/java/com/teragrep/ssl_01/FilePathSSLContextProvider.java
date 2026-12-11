@@ -62,12 +62,18 @@ public class FilePathSSLContextProvider implements SSLContextProvider {
     private final String truststorePassword;
     private final String protocol;
 
-    public FilePathSSLContextProvider(FilePathSSLConfig config) {
-        this.keystorePath = config.keystorePath();
-        this.truststorePath = config.truststorePath();
-        this.keystorePassword = config.keystorePassword();
-        this.truststorePassword = config.truststorePassword();
-        this.protocol = config.protocol();
+    public FilePathSSLContextProvider(
+            String keystorePath,
+            String truststorePath,
+            String keystorePassword,
+            String truststorePassword,
+            String protocol
+    ) {
+        this.keystorePath = keystorePath;
+        this.truststorePath = truststorePath;
+        this.keystorePassword = keystorePassword;
+        this.truststorePassword = truststorePassword;
+        this.protocol = protocol;
     }
 
     @Override

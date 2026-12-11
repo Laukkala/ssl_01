@@ -48,28 +48,28 @@ package com.teragrep.ssl_01;
 import javax.net.ssl.SSLContext;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
 
 public class SSLContextProviderImpl implements SSLContextProvider {
 
     private final String classname;
-    private final SSLConfig sslConfig;
+    private final Object[] arguments;
 
     public SSLContextProviderImpl() {
-        this(SSLContextProviderStub.class.getName(), new SSLConfigStub());
+        this(SSLContextProviderStub.class.getName());
     }
 
-    public SSLContextProviderImpl(String className, SSLConfig sslConfig) {
+    public SSLContextProviderImpl(String className, Object ... arguments) {
         this.classname = className;
-        this.sslConfig = sslConfig;
+        this.arguments = arguments;
     }
 
     @Override
     public SSLContext get() {
         try {
-            SSLContextProvider provider = new SSLContextProviderStub();
-            // look for a single-argument constructor of the given class that takes the specific implementation of SSLConfig
-            Constructor<?> constructor = Class.forName(classname).getDeclaredConstructor(sslConfig.getClass());
-            provider = (SSLContextProvider) constructor.newInstance(sslConfig); // need to cast here
+            final Class<?>[] argumentTypes = Arrays.stream(arguments).map(Object::getClass).toArray(Class<?>[]::new);
+            final Constructor<?> constructor = Class.forName(classname).getDeclaredConstructor(argumentTypes);
+            final SSLContextProvider provider = (SSLContextProvider) constructor.newInstance(arguments); // need to cast here
             return provider.get();
         }
         catch (

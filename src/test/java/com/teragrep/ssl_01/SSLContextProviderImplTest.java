@@ -56,13 +56,11 @@ class SSLContextProviderImplTest {
     void configuredSSLContextProviderTest() {
         final SSLContextProviderImpl SSlContextProvider = new SSLContextProviderImpl(
                 "com.teragrep.ssl_01.FilePathSSLContextProvider",
-                new FilePathSSLConfig(
-                        "src/test/resources/keystore.jks",
-                        "src/test/resources/truststore.jks",
-                        "changeit",
-                        "changeit",
-                        "TLSv1.3"
-                )
+                "src/test/resources/keystore.jks",
+                "src/test/resources/truststore.jks",
+                "changeit",
+                "changeit",
+                "TLSv1.3"
         );
         final SSLContext sslContext = SSlContextProvider.get();
         Assertions.assertDoesNotThrow(() -> sslContext.createSSLEngine());
