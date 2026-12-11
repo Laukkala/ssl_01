@@ -48,13 +48,11 @@ package com.teragrep.ssl_01;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import javax.net.ssl.SSLContext;
-
-class SSLContextProviderImplTest {
+class SSLContextProviderSearchTest {
 
     @Test
     void configuredSSLContextProviderTest() {
-        final SSLContextProviderImpl SSlContextProvider = new SSLContextProviderImpl(
+        final SSLContextProviderSearch SSlContextProvider = new SSLContextProviderSearch(
                 "com.teragrep.ssl_01.FilePathSSLContextProvider",
                 "src/test/resources/keystore.jks",
                 "src/test/resources/truststore.jks",
@@ -62,13 +60,15 @@ class SSLContextProviderImplTest {
                 "changeit",
                 "TLSv1.3"
         );
-        final SSLContext sslContext = SSlContextProvider.get();
-        Assertions.assertDoesNotThrow(() -> sslContext.createSSLEngine());
+        final SSLContextProvider provider = SSlContextProvider.search();
+        Assertions.assertEquals(FilePathSSLContextProvider.class, provider.getClass());
+        Assertions.assertDoesNotThrow(() -> provider.get().createSSLEngine());
     }
 
     @Test
     void stubSSLContextProviderTest() {
-        final SSLContextProviderImpl SSlContextProvider = new SSLContextProviderImpl();
-        Assertions.assertThrows(RuntimeException.class, () -> SSlContextProvider.get());
+        final SSLContextProviderSearch search = new SSLContextProviderSearch();
+        final SSLContextProvider provider = search.search();
+        Assertions.assertEquals(SSLContextProviderStub.class, provider.getClass());
     }
 }

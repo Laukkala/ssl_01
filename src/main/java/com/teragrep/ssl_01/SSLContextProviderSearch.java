@@ -45,32 +45,35 @@
  */
 package com.teragrep.ssl_01;
 
-import javax.net.ssl.SSLContext;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 
-public class SSLContextProviderImpl implements SSLContextProvider {
+/**
+ * Capable of searching for instantiations of SSLContextProvider interface from classpath. Should be provided with a
+ * fully qualified class name of the desired implementation and matching constructor arguments.
+ */
+
+public class SSLContextProviderSearch {
 
     private final String classname;
     private final Object[] arguments;
 
-    public SSLContextProviderImpl() {
+    public SSLContextProviderSearch() {
         this(SSLContextProviderStub.class.getName());
     }
 
-    public SSLContextProviderImpl(String className, Object ... arguments) {
+    public SSLContextProviderSearch(String className, Object ... arguments) {
         this.classname = className;
         this.arguments = arguments;
     }
 
-    @Override
-    public SSLContext get() {
+    public SSLContextProvider search() {
         try {
             final Class<?>[] argumentTypes = Arrays.stream(arguments).map(Object::getClass).toArray(Class<?>[]::new);
             final Constructor<?> constructor = Class.forName(classname).getDeclaredConstructor(argumentTypes);
             final SSLContextProvider provider = (SSLContextProvider) constructor.newInstance(arguments); // need to cast here
-            return provider.get();
+            return provider;
         }
         catch (
                 InstantiationException | IllegalAccessException | InvocationTargetException | ClassNotFoundException
@@ -78,10 +81,5 @@ public class SSLContextProviderImpl implements SSLContextProvider {
         ) {
             throw new RuntimeException("Failed to instantiate SSLContextProvider with classname: " + classname, e);
         }
-    }
-
-    @Override
-    public boolean isStub() {
-        return false;
     }
 }
