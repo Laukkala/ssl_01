@@ -63,11 +63,11 @@ public class FilePathSSLContextProvider implements SSLContextProvider {
     private final String protocol;
 
     public FilePathSSLContextProvider(
-            String keystorePath,
-            String truststorePath,
-            String keystorePassword,
-            String truststorePassword,
-            String protocol
+            final String keystorePath,
+            final String truststorePath,
+            final String keystorePassword,
+            final String truststorePassword,
+            final String protocol
     ) {
         this.keystorePath = keystorePath;
         this.truststorePath = truststorePath;
@@ -79,32 +79,32 @@ public class FilePathSSLContextProvider implements SSLContextProvider {
     @Override
     public SSLContext get() {
         // KeyStore.load(), TrustStore.load, SSLContext.init etc...
-        SSLContext sslContext;
+        final SSLContext sslContext;
         try {
             sslContext = SSLContext.getInstance(protocol);
-            KeyStore ks = KeyStore.getInstance("JKS"); // TODO: make configurable
-            KeyStore ts = KeyStore.getInstance("JKS"); // TODO: make configurable
+            final KeyStore ks = KeyStore.getInstance("JKS"); // TODO: make configurable
+            final KeyStore ts = KeyStore.getInstance("JKS"); // TODO: make configurable
 
-            File ksFile = new File(keystorePath);
-            File tsFile = new File(truststorePath);
+            final File ksFile = new File(keystorePath);
+            final File tsFile = new File(truststorePath);
 
-            try (FileInputStream ksFileIS = new FileInputStream(ksFile)) {
-                try (FileInputStream tsFileIS = new FileInputStream(tsFile)) {
+            try (final FileInputStream ksFileIS = new FileInputStream(ksFile)) {
+                try (final FileInputStream tsFileIS = new FileInputStream(tsFile)) {
                     ts.load(tsFileIS, truststorePassword.toCharArray());
-                    TrustManagerFactory tmf = TrustManagerFactory
+                    final TrustManagerFactory tmf = TrustManagerFactory
                             .getInstance(TrustManagerFactory.getDefaultAlgorithm());
                     tmf.init(ts);
 
                     ks.load(ksFileIS, keystorePassword.toCharArray());
-                    KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
+                    final KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
                     kmf.init(ks, keystorePassword.toCharArray());
                     sslContext.init(kmf.getKeyManagers(), tmf.getTrustManagers(), null);
                 }
             }
         }
         catch (
-                UnrecoverableKeyException | NoSuchAlgorithmException | CertificateException | KeyStoreException
-                | IOException | KeyManagementException e
+                final UnrecoverableKeyException | NoSuchAlgorithmException | CertificateException | KeyStoreException
+                      | IOException | KeyManagementException e
         ) {
             throw new RuntimeException(e);
         }

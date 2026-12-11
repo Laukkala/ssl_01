@@ -63,7 +63,7 @@ public class SSLContextProviderSearch {
         this(SSLContextProviderStub.class.getName());
     }
 
-    public SSLContextProviderSearch(String className, Object ... arguments) {
+    public SSLContextProviderSearch(final String className, final Object ... arguments) {
         this.classname = className;
         this.arguments = arguments;
     }
@@ -76,8 +76,8 @@ public class SSLContextProviderSearch {
             return provider;
         }
         catch (
-                InstantiationException | IllegalAccessException | InvocationTargetException | ClassNotFoundException
-                | NoSuchMethodException e
+                final InstantiationException | IllegalAccessException | InvocationTargetException | ClassNotFoundException
+                      | NoSuchMethodException e
         ) {
             throw new RuntimeException("Failed to instantiate SSLContextProvider with classname: " + classname, e);
         }

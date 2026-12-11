@@ -52,7 +52,7 @@ class SSLContextProviderSearchTest {
 
     @Test
     void configuredSSLContextProviderTest() {
-        final SSLContextProviderSearch SSlContextProvider = new SSLContextProviderSearch(
+        final SSLContextProviderSearch search = new SSLContextProviderSearch(
                 "com.teragrep.ssl_01.FilePathSSLContextProvider",
                 "src/test/resources/keystore.jks",
                 "src/test/resources/truststore.jks",
@@ -60,7 +60,7 @@ class SSLContextProviderSearchTest {
                 "changeit",
                 "TLSv1.3"
         );
-        final SSLContextProvider provider = SSlContextProvider.search();
+        final SSLContextProvider provider = search.search();
         Assertions.assertEquals(FilePathSSLContextProvider.class, provider.getClass());
         Assertions.assertDoesNotThrow(() -> provider.get().createSSLEngine());
     }
