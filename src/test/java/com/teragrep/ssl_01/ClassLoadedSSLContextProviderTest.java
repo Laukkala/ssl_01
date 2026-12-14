@@ -48,14 +48,12 @@ package com.teragrep.ssl_01;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 class ClassLoadedSSLContextProviderTest {
 
     @Test
     void testSSLContextProviderByClassname() {
         final SSLContextProvider provider = new ClassLoadedSSLContextProvider(
-                "com.teragrep.ssl_01.SSLContextProviderFake"
+                "com.teragrep.ssl_01.DefaultSSLContextProvider"
         );
         Assertions.assertDoesNotThrow(() -> provider.get());
     }

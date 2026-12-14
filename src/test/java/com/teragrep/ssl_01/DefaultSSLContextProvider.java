@@ -48,7 +48,7 @@ package com.teragrep.ssl_01;
 import javax.net.ssl.SSLContext;
 import java.security.NoSuchAlgorithmException;
 
-public class SSLContextProviderFake implements SSLContextProvider {
+public class DefaultSSLContextProvider implements SSLContextProvider {
 
     @Override
     public SSLContext get() {
