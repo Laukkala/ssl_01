@@ -99,7 +99,8 @@ public class FilePathSSLContextProvider implements SSLContextProvider {
                     final KeyManagerFactory kmf = KeyManagerFactory
                             .getInstance(KeyManagerFactory.getDefaultAlgorithm());
                     kmf.init(ks, keystorePassword.toCharArray());
-                    sslContext.init(kmf.getKeyManagers(), tmf.getTrustManagers(), null);
+                    final SecureRandom secureRandom = new SecureRandom();
+                    sslContext.init(kmf.getKeyManagers(), tmf.getTrustManagers(), secureRandom);
                 }
             }
         }
