@@ -60,8 +60,19 @@ public class FilePathSSLContextProvider implements SSLContextProvider {
     private final String truststorePath;
     private final String keystorePassword;
     private final String truststorePassword;
+    private final String keystoreType;
+    private final String truststoreType;
     private final String protocol;
 
+    /**
+     * Create a new FilePathSSLContextprovider with given options. Keystore and Truststore types default to "JKS"
+     * 
+     * @param keystorePath       Path to the Keystore to use
+     * @param truststorePath     Path to the Truststore to use
+     * @param keystorePassword   Password to the Keystore
+     * @param truststorePassword Password to the Truststore
+     * @param protocol           TLS protocol to use
+     */
     public FilePathSSLContextProvider(
             final String keystorePath,
             final String truststorePath,
@@ -69,21 +80,45 @@ public class FilePathSSLContextProvider implements SSLContextProvider {
             final String truststorePassword,
             final String protocol
     ) {
+        this(keystorePath, truststorePath, keystorePassword, truststorePassword, "JKS", "JKS", protocol);
+    }
+
+    /**
+     * Create a new FilePathSSLContextprovider with given options.
+     * 
+     * @param keystorePath       Path to the Keystore to use
+     * @param truststorePath     Path to the Truststore to use
+     * @param keystorePassword   Password to the Keystore
+     * @param truststorePassword Password to the Truststore
+     * @param keystoreType       Type of the Keystore
+     * @param truststoreType     Type of the Truststore
+     * @param protocol           TLS protocol to use
+     */
+    public FilePathSSLContextProvider(
+            final String keystorePath,
+            final String truststorePath,
+            final String keystorePassword,
+            final String truststorePassword,
+            final String keystoreType,
+            final String truststoreType,
+            final String protocol
+    ) {
         this.keystorePath = keystorePath;
         this.truststorePath = truststorePath;
         this.keystorePassword = keystorePassword;
         this.truststorePassword = truststorePassword;
+        this.keystoreType = keystoreType;
+        this.truststoreType = truststoreType;
         this.protocol = protocol;
     }
 
     @Override
     public SSLContext get() {
-        // KeyStore.load(), TrustStore.load, SSLContext.init etc...
         final SSLContext sslContext;
         try {
             sslContext = SSLContext.getInstance(protocol);
-            final KeyStore ks = KeyStore.getInstance("JKS"); // TODO: make configurable
-            final KeyStore ts = KeyStore.getInstance("JKS"); // TODO: make configurable
+            final KeyStore ks = KeyStore.getInstance(keystoreType);
+            final KeyStore ts = KeyStore.getInstance(truststoreType);
 
             final File ksFile = new File(keystorePath);
             final File tsFile = new File(truststorePath);
