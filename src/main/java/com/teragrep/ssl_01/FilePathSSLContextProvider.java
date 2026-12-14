@@ -96,15 +96,16 @@ public class FilePathSSLContextProvider implements SSLContextProvider {
                     tmf.init(ts);
 
                     ks.load(ksFileIS, keystorePassword.toCharArray());
-                    final KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
+                    final KeyManagerFactory kmf = KeyManagerFactory
+                            .getInstance(KeyManagerFactory.getDefaultAlgorithm());
                     kmf.init(ks, keystorePassword.toCharArray());
                     sslContext.init(kmf.getKeyManagers(), tmf.getTrustManagers(), null);
                 }
             }
         }
         catch (
-                final UnrecoverableKeyException | NoSuchAlgorithmException | CertificateException | KeyStoreException
-                      | IOException | KeyManagementException e
+            final UnrecoverableKeyException | NoSuchAlgorithmException | CertificateException | KeyStoreException
+                    | IOException | KeyManagementException e
         ) {
             throw new RuntimeException(e);
         }
