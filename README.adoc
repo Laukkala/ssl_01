@@ -24,11 +24,13 @@ qualified classname and attempts to create an ´SSLContext´ with that instance.
 
 Add a dependency to this library to your projects pom.xml:
 
-`<dependency>
+----
+<dependency>
   <groupId>com.teragrep</groupId>
   <artifactId>ssl_01</artifactId>
   <version>${ssl_01.version}</version>
-</dependency>`
+</dependency>
+----
 
 Basic filepath based `FilePathSSLContextProvider` objects can be instantiated normally via constructor.
 
