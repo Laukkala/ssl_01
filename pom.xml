@@ -31,7 +31,7 @@
   <scm>
     <connection>scm:git:https://github.com/teragrep/ssl_01.git</connection>
     <developerConnection>scm:git:git@github.com:teragrep/ssl_01.git</developerConnection>
-    <url>https://github.com/teragrep/ssl_01/tree/master</url>
+    <url>https://github.com/teragrep/ssl_01/tree/main</url>
   </scm>
   <properties>
     <changelist>-SNAPSHOT</changelist>
