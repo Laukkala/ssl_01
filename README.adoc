@@ -3,58 +3,41 @@
 // 2. Update the issues link in Contributing section in the readme file
 // 3. Update the discussion link in config.yml file in .github/ISSUE_TEMPLATE directory
 
-= repo-template
+= SSL_01 (Teragrep SSLContextProvider for Java)
 
 // Add a short description of your project. Tell what your project does and what it's used for.
 
-Plugin interface of SSLContextProvider for Java provides a Java SPI called `SSLContextProvider` along with default
-implementations. An object for searching for all available implementations is also provided.
-
-`SSLContextProvider` is used to create `SSLContext` objects, configured in different ways.
-Default implementation uses file paths pointing to keystores and truststores to initialize SSLContext objects.
-
+Teragrep SSLContextProvider for Java provides an `SSLContextProvider` interface along with default
+filepath-based implementation and a Stub implementation. The interface can be used to create configured `SSLContext` objects for use as-is.
+A `ClassLoadedSSLContextProvider` is also included to allow for loading of custom `SSLContextProvider` implementations
+directly from the classpath.
 
 == Features
 
-`SSLContextProvider` service provider interface with default implementation using file paths
-`StubSSLContextProvider` implementation
-`SSLContextProviders` interface with default implementation for searching for available `SSLContextProvider` objects
-
-== Documentation
-
-See the official documentation on https://docs.teragrep.com[docs.teragrep.com].
-
-== Limitations
-
-// If your project has limitations, please list them. Otherwise remove this section.
+- `SSLContextProvider` functional interface for provider objects.
+- `FilePathSSLContextProvider` implementation using file paths to keystores and truststores.
+- `StubSSLContextProvider` implementation for representing an absence of a provider.
+- `ClassLoadedSSLContextProvider` Locates an instantiates a custom implementation from the classpath based on a fully
+qualified classname and attempts to create an ´SSLContext´ with that instance.
 
 == How to use
 
 Add a dependency to this library to your projects pom.xml:
 
-`<dependency>
+----
+<dependency>
   <groupId>com.teragrep</groupId>
   <artifactId>ssl_01</artifactId>
   <version>${ssl_01.version}</version>
-</dependency>`
+</dependency>
+----
 
-Create a new SSLContextProviders object and use it's methods to search for available SSLContextProvider objects.
+Basic filepath based `FilePathSSLContextProvider` objects can be instantiated normally via constructor.
 
-== How to register a custom SSLContextProvider implementation
-
-Users may register their own SSLContextProvider objects using Java SPI.
-
-- Create an implementation of `SSLContextProvider` in your own Java project, or add a dependency to
-some other project that includes classes that implement `SSLContextProvider`, or add a .jar file to the classpath that
-contains such implementations.
-
-- Declare all the implementations by their fully qualified class name, one implementation per row, in a provider
-configuration file called `META-INF/services/com.teragrep.ssl_01.SSLContextProvider`.
-
-You can now get access to any of the registered `SSLContextProvider` objects using the methods in `SSLContextProviders` class
-
-
-// add instructions how people can start to use your project
+== How to load a custom SSLContextProvider implementation via classpath
+- Implement an ´SSLContextProvider´ and make sure it is available on the classpath.
+- Instantiate a new ClassLoadedSSLContextProvider object with a fully qualified class name.
+- Calling `get()` on the object will attempt to instantiate the implementation and delegate the call to the instance.
 
 == Contributing
 
