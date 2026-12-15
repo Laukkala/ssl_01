@@ -14,10 +14,10 @@ directly from the classpath.
 
 == Features
 
-`SSLContextProvider` functional interface for provider objects.
-`FilePathSSLContextProvider` implementation using file paths to keystores and truststores.
-`StubSSLContextProvider` implementation for representing an absence of a provider.
-`ClassLoadedSSLContextProvider` Locates an instantiates a custom implementation from the classpath based on a fully
+- `SSLContextProvider` functional interface for provider objects.
+- `FilePathSSLContextProvider` implementation using file paths to keystores and truststores.
+- `StubSSLContextProvider` implementation for representing an absence of a provider.
+- `ClassLoadedSSLContextProvider` Locates an instantiates a custom implementation from the classpath based on a fully
 qualified classname and attempts to create an ´SSLContext´ with that instance.
 
 == How to use
